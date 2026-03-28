@@ -10,6 +10,10 @@ import { useAuth } from '../../context/AuthContext';
 import { CollaborationRequest } from '../../types';
 import { getRequestsForEntrepreneur } from '../../data/collaborationRequests';
 import { investors } from '../../data/users';
+import MeetingCalendar from '../../components/Calendar/MeetingCalendar';
+import VideoCall from "../../components/VideoCall/VideoCall";
+import DocumentChamber from "../../components/DocumentChamber/DocumentChamber";
+import PaymentSection from '../../components/Payment/PaymentSection';
 
 export const EntrepreneurDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -114,6 +118,26 @@ export const EntrepreneurDashboard: React.FC = () => {
         </Card>
       </div>
       
+      {/* Meeting Calendar */}
+      <div className="bg-white p-4 rounded-xl shadow">
+      <MeetingCalendar role="Entrepreneur" />
+      </div>
+
+      {/* 📹 Video Call */}
+      <div className="bg-white p-4 rounded-xl shadow mt-6">
+      <VideoCall />
+      </div>
+      
+      {/* Document Chamber */}
+      <div className="bg-white p-4 rounded-xl shadow mt-6">
+      <DocumentChamber />
+      </div>
+
+      {/* Payment Section */}
+      <div className="bg-white p-4 rounded-xl shadow mt-6">
+      <PaymentSection />
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Collaboration requests */}
         <div className="lg:col-span-2 space-y-4">
